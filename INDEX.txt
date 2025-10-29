@@ -1,0 +1,174 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                 NEUROPEPTIDE MAPPING WORKFLOW PACKAGE                     ║
+║        Nematostella vectensis → Orbicella faveolata                       ║
+║                     Created: October 29, 2025                             ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+📦 PACKAGE CONTENTS (8 files, ~63 KB)
+
+┌─ START HERE ─────────────────────────────────────────────────────────────┐
+│                                                                           │
+│  📄 PROJECT_SUMMARY.md (11 KB)                                           │
+│     → Overview of the entire project                                     │
+│     → What the workflow does and why                                     │
+│     → Expected results and validation                                    │
+│     ⭐ READ THIS FIRST                                                   │
+│                                                                           │
+│  📄 QUICKSTART.md (8.5 KB)                                               │
+│     → Get started in 15 minutes                                          │
+│     → Minimal working examples                                           │
+│     → Quick troubleshooting                                              │
+│     ⭐ USE THIS TO START IMMEDIATELY                                     │
+│                                                                           │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌─ DOCUMENTATION ──────────────────────────────────────────────────────────┐
+│                                                                           │
+│  📄 README.md (8.6 KB)                                                   │
+│     → Comprehensive workflow documentation                               │
+│     → Step-by-step instructions                                          │
+│     → Data sources and references                                        │
+│     → Advanced features and troubleshooting                              │
+│                                                                           │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌─ WORKFLOW SCRIPTS ───────────────────────────────────────────────────────┐
+│                                                                           │
+│  🐍 neuropeptide_mapping_workflow.py (17 KB, 605 lines)                 │
+│     → Main workflow class and functions                                  │
+│     → Automated pipeline from download to database creation              │
+│     → BLAST search, parsing, remapping, formatting                       │
+│     → Fully documented with extensive comments                           │
+│                                                                           │
+│  🐍 helper_scripts.py (15 KB, 475 lines)                                │
+│     → HMMER-based homology search utilities                              │
+│     → CellPhoneDB integration functions                                  │
+│     → Quality control and validation tools                               │
+│     → Reciprocal BLAST validation                                        │
+│                                                                           │
+└───────────────────────────────────────────────────────────────────────────┘
+
+┌─ INSTALLATION FILES ─────────────────────────────────────────────────────┐
+│                                                                           │
+│  📦 environment.yml (805 bytes)                                          │
+│     → Conda environment specification                                    │
+│     → Includes BLAST, HMMER, Python packages                             │
+│     → Install with: conda env create -f environment.yml                  │
+│                                                                           │
+│  📦 requirements.txt (441 bytes)                                         │
+│     → Python package dependencies                                        │
+│     → Install with: pip install -r requirements.txt                      │
+│                                                                           │
+│  📦 install_r_packages.R (1.7 KB, 66 lines)                             │
+│     → R package installation script                                      │
+│     → Installs Seurat, CellChat, and dependencies                        │
+│     → Run in R: source("install_r_packages.R")                           │
+│                                                                           │
+└───────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════
+
+🚀 QUICK START GUIDE
+
+  1. Install dependencies:
+     conda env create -f environment.yml
+     conda activate neuropeptide
+     
+  2. Download sequence data (see QUICKSTART.md for URLs):
+     - Nematostella proteins (NCBI GCA_932526225.1)
+     - Orbicella proteins (NCBI PRJNA970355)
+     
+  3. Run workflow:
+     python neuropeptide_mapping_workflow.py
+     
+  4. Use with scRNA-seq:
+     - Load generated database in CellChat or CellPhoneDB
+     - See example R scripts in workflow output
+
+═══════════════════════════════════════════════════════════════════════════
+
+📊 WHAT THIS DOES
+
+  Input:  Nematostella neuropeptide-GPCR interaction database
+          + Protein sequences from both species
+          
+  Process: → Homology search (BLAST/HMMER)
+           → Quality filtering
+           → Gene ID mapping
+           → Database reformatting
+           
+  Output: → Orbicella neuropeptide-receptor database
+          → CellChat-formatted interaction file
+          → Quality assessment reports
+          → R analysis scripts
+
+═══════════════════════════════════════════════════════════════════════════
+
+📚 KEY REFERENCES
+
+  • Nematostella GPCR study: Thiel et al. (2024) eLife
+    DOI: 10.7554/eLife.90674
+    
+  • Orbicella genome: Young et al. (2024) BMC Genomics
+    DOI: 10.1186/s12864-024-10092-w
+    
+  • CellChat method: Jin et al. (2021) Nat Commun
+    DOI: 10.1038/s41467-021-21246-9
+
+═══════════════════════════════════════════════════════════════════════════
+
+🔗 DATA SOURCES
+
+  • JekelyLab Repository:
+    https://github.com/JekelyLab/Thiel_Yanez_Nematostella
+    
+  • Nematostella Genome (v2.0):
+    https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_932526225.1/
+    
+  • Orbicella Genome (PacBio):
+    https://github.com/benyoung93/orbicella_faveolata_pacbio_genome_transcriptome
+    NCBI BioProject: PRJNA970355
+
+═══════════════════════════════════════════════════════════════════════════
+
+✅ RECOMMENDED READING ORDER
+
+  1. PROJECT_SUMMARY.md  - Understand the workflow
+  2. QUICKSTART.md       - Get started quickly
+  3. README.md           - Learn detailed methodology
+  4. Run workflow        - Apply to your data
+  5. Review helper_scripts.py - Advanced customization
+
+═══════════════════════════════════════════════════════════════════════════
+
+💡 SUPPORT & TROUBLESHOOTING
+
+  • Common issues: See QUICKSTART.md
+  • Detailed help: See README.md troubleshooting section
+  • Method details: Review commented code in Python scripts
+  • Scientific context: Check references in PROJECT_SUMMARY.md
+
+═══════════════════════════════════════════════════════════════════════════
+
+📧 FEEDBACK
+
+  Found issues? Have suggestions?
+  • Document the problem with reproducible example
+  • Check documentation for solutions
+  • Review similar issues in references
+  
+═══════════════════════════════════════════════════════════════════════════
+
+🎓 CITATION
+
+  If you use this workflow, please cite:
+  
+  1. Original Nematostella study (Thiel et al. 2024)
+  2. Orbicella genome (Young et al. 2024)
+  3. Analysis tools used (CellChat, BLAST, etc.)
+
+═══════════════════════════════════════════════════════════════════════════
+
+                      Good luck with your analysis! 🪸🧬🔬
+                      
+═══════════════════════════════════════════════════════════════════════════
